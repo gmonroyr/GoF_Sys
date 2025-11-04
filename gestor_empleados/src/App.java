@@ -1,34 +1,17 @@
-
 import business.DepartamentoService;
 import dal.entity.Empleado;
+import javax.swing.*;
+import java.awt.*;
 import java.util.List;
-
-
+import javax.swing.SwingUtilities;
+import pl.AppUI;
 
 public class App {
-    public static void main(String[] args) throws Exception {
-        DepartamentoService service = new DepartamentoService();
-        List<Empleado> empleados = service.searchById(100);
-        System.out.println("==============\n");
+    private final DepartamentoService service = new DepartamentoService();
+    private final DefaultListModel<Empleado> listModel = new DefaultListModel<>();
 
-        empleados = service.searchById(1);
-        for(Empleado e: empleados){
-            System.out.println(e.toString());
-        }
-
-        System.out.println("==============\n");
-
-        empleados = service.searchById(2);
-        for(Empleado e: empleados){
-            System.out.println(e.toString());
-        }
-
-        System.out.println("==============\n");
-
-        empleados = service.searchById(3);
-        for(Empleado e: empleados){
-            System.out.println(e.toString());
-        }
-        
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> new AppUI().createAndShowGui());
     }
+
 }
